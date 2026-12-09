@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.chargedclient.client.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": ["TecladoMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

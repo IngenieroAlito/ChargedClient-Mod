@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "charged-client",
+	"version": "${version}",
+	"name": "Charged Client",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/charged-client/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.chargedclient.ChargedClient"
+		],
+		"client": [
+			"com.chargedclient.client.ChargedClient"
+		]
+	},
+	"mixins": [
+		"charged-client.mixins.json",
+		{
+			"config": "charged.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+        "fabricloader": ">=0.14.21",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
