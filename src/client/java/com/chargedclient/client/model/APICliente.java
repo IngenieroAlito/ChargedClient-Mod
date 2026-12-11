@@ -26,10 +26,10 @@ public class APICliente {
         public String getMensajeServidor() { return mensajeServidor; }
     }
     private static final APICliente INSTANCIA = new APICliente();
-    private static final String BASE = "http://localhost:4000/api";
+    private static final String BASE = "https://backendchargedclient.onrender.com/api";
     private final HttpClient http = HttpClient.newBuilder()
             .version(HttpClient.Version.HTTP_1_1)
-            .connectTimeout(Duration.ofSeconds(5)).build();
+            .connectTimeout(Duration.ofSeconds(60)).build();
     private final Gson gson = new Gson();
     private volatile String token;
     private volatile String ultimoError = "";
@@ -55,7 +55,7 @@ public class APICliente {
     }
     public CompletableFuture<JsonElement> pedir(String metodo, String ruta, JsonElement cuerpo) {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(BASE + ruta))
-                .timeout(Duration.ofSeconds(10))
+                .timeout(Duration.ofSeconds(60))
                 .header("Content-Type", "application/json");
         if (token != null) b.header("Authorization", "Bearer " + token);
         b.method(metodo, cuerpo == null
